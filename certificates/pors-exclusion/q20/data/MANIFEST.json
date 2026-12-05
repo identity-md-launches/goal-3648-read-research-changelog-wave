@@ -1,0 +1,36 @@
+{
+ "bytes": 1440858,
+ "certificate": "certificate.json",
+ "counts": {
+  "counterexamples": 0,
+  "deficit_rejected": {
+   "exact": 91,
+   "sign_exact": 176
+  },
+  "deficits": 267,
+  "exact_evaluated": 91,
+  "ka_pairs": 4620,
+  "ka_rejected": {
+   "chooser": 113,
+   "gas": 3958,
+   "risk": 136,
+   "sign": 27,
+   "split": 386
+  },
+  "length_rejected": {
+   "radix": 48,
+   "tail": 53874
+  },
+  "lengths": 53922,
+  "radices_explicit": 48,
+  "radix_rejected": {},
+  "shape_rejected": {
+   "gas": 35385,
+   "lengths": 8544,
+   "risk": 43307,
+   "sign": 2764
+  },
+  "shapes": 90000
+ },
+ "sha256": "bc4ca5b9c9f75b32de1f698e6f4c316c036e6f03fe3db27ee34b9d105f9a8f40"
+}

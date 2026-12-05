@@ -1,0 +1,17 @@
+{
+ "credit": "Prior proof and algorithms by Hrishikesh Huilgolkar (@hrishikeshio)",
+ "model": {"path": "FloorStudy/Prior.lean", "sha256": "029f285a94d25602a04e10039d40add292cfb5b36197faa4cf70bcd06a27a9b1", "note": "byte-identical copy of Global.lean, hrishikeshio/post-quantum-signatures@e82a5546f5642c3bc4c13f1f6fbf7de74be4140b"},
+ "model_wrapper": {"path": "FloorStudy/Model.lean", "sha256": "e7276659c37e5216d6be14b630d249b47610f63ac9ada9926f4701cf5fe2fde2"},
+ "study": {"repo": "https://github.com/nconsigny/EVM-SPHINCs-Parameters", "commit": "00d4244949b27dd5e419d988037f55918b8aa7a6", "files": ["costs.sage", "security.sage"]},
+ "prior_gas_search": {
+  "repo": "https://github.com/hrishikeshio/post-quantum-signatures",
+  "commit": "7022c7f96f20e2d224ebe1f016d4411ca336cdb1",
+  "files": {
+   "certificates/all-radix-gas/pors/README.md": "9fd5f27f88aa590fd5c9fb1e0b34706d4a0955e87aebccb821b8d40df054d25c",
+   "certificates/all-radix-gas/pors/min_gas.py": "543eda9e38c092b6403b871ff5515ba948f51a48a0af69546aa6d924d8aa1088",
+   "certificates/all-radix-gas/pors/results.json": "b278343e41889c0ec8592be12080506eca01b1c6123779451a02a4fe15303f11",
+   "certificates/all-radix-gas/pors/check_sage_witnesses.py": "4f38653a9d7e1f943ad80674309a696f00d2601d614b651df89656a485f74c83"
+  },
+  "used_for": "reduction ideas and the q=2^20 headline witness (h=26,d=2,k=9,a=14,w=6,l=50,S=180,m=92,B=3672,H=272,G=147693) replayed by check.py; not imported"
+ }
+}
