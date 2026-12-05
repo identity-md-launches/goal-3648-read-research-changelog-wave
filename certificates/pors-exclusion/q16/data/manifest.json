@@ -1,0 +1,22 @@
+{
+ "bytes": 1503838,
+ "feasible_below_cut": 0,
+ "file": "q16.json",
+ "min_feasible": null,
+ "reason_counts": {
+  "B": 5099,
+  "C": 113,
+  "E": 10,
+  "G": 15882,
+  "K": 10,
+  "M": 1585,
+  "O": 1,
+  "R": 15503,
+  "S": 1149,
+  "U": 12712,
+  "W": 15878,
+  "X": 10,
+  "split": 35632
+ },
+ "sha256": "346f69ea1fc4786c10f22e9c9e16761055f994b37e78b7dd341cd86b7df799da"
+}
