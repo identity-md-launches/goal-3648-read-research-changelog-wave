@@ -166,6 +166,27 @@ def trackGas (B X : ℕ) : ℕ := headlineGas B X
 
 theorem trackGas_eq_headlineGas (B H : ℕ) : trackGas B H = headlineGas B H := rfl
 
+/-- `trackGas` unfolds to the single canonical execution term `execGas = roundHalfEvenDiv · 1000`
+    of `FloorStudy.Gas`, applied to the raw numerator `execNum H = 36117580 + 194204·H`. -/
+theorem trackGas_exec (B H : ℕ) :
+    trackGas B H = max (16 * B + roundHalfEvenMilli (execNum H)) (40 * B) := rfl
+
+/-- `roundHalfEvenMilli n` is the rational `n / 1000` rounded to nearest, ties to even. -/
+theorem roundHalfEvenMilli_eq_ratRound (n : ℕ) :
+    ((roundHalfEvenMilli n : ℕ) : ℤ) = ratRoundHalfEven ((n : ℚ) / 1000) :=
+  roundHalfEvenDiv_eq_ratRound n 1000 (by norm_num)
+
+/-- **Exact nearest-even behaviour of the Model metric**: `trackGas B H` is
+    `max(16 B + round_even(36117.58 + 194.204 H), 40 B)` with the exact rational term. -/
+theorem trackGas_eq_rat (B H : ℕ) :
+    ((trackGas B H : ℕ) : ℤ) =
+      max (16 * (B : ℤ) + ratRoundHalfEven (36117.58 + 194.204 * (H : ℚ))) (40 * (B : ℤ)) :=
+  headlineGas_eq_rat B H
+
+/-- At `H = 230` the exact term is the tie `80784.5`; nearest-even gives `80784`. -/
+theorem trackGas_230 (B : ℕ) : trackGas B 230 = max (16 * B + 80784) (40 * B) := by
+  rw [trackGas_eq_headlineGas, headlineGas, execGas_230]
+
 /-- The rounding is within half a unit of the exact rational value. -/
 theorem roundHalfEvenMilli_close (n : ℕ) :
     |((roundHalfEvenMilli n : ℕ) : ℚ) - (n : ℚ)/1000| ≤ 1/2 := by

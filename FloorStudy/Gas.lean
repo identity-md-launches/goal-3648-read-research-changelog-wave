@@ -120,17 +120,17 @@ theorem roundHalfEvenDiv_eq_ratRound (n d : Nat) (hd : 0 < d) :
   unfold ratRoundHalfEven roundHalfEvenDiv
   rw [hfrac, hfl]
   by_cases h1 : 2 * (n % d) < d
-  · rw [if_pos h1, if_pos (hlt.mpr h1)]
+  · rw [ite_eq_left h1, ite_eq_left (hlt.mpr h1)]
   · have h1' : ¬ ((n % d : Nat) : ℚ) / d < 1 / 2 := fun h => h1 (hlt.mp h)
-    rw [if_neg h1, if_neg h1']
+    rw [ite_eq_right h1, ite_eq_right h1']
     by_cases h2 : d < 2 * (n % d)
-    · rw [if_pos h2, if_pos (hgt.mpr h2), Nat.cast_add, Nat.cast_one]
+    · rw [ite_eq_left h2, ite_eq_left (hgt.mpr h2), Nat.cast_add, Nat.cast_one]
     · have h2' : ¬ 1 / 2 < ((n % d : Nat) : ℚ) / d := fun h => h2 (hgt.mp h)
-      rw [if_neg h2, if_neg h2']
+      rw [ite_eq_right h2, ite_eq_right h2']
       by_cases h3 : (n / d) % 2 = 0
-      · rw [if_pos h3, if_pos (hpar.mpr h3)]
+      · rw [ite_eq_left h3, ite_eq_left (hpar.mpr h3)]
       · have h3' : ¬ (((n / d : Nat) : ℤ) % 2 = 0) := fun h => h3 (hpar.mp h)
-        rw [if_neg h3, if_neg h3', Nat.cast_add, Nat.cast_one]
+        rw [ite_eq_right h3, ite_eq_right h3', Nat.cast_add, Nat.cast_one]
 
 /-- `1000 * (36117.58 + 194.204 H)` is exactly `execNum H`. -/
 theorem exec_rational_eq (H : Nat) :
