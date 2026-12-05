@@ -1,65 +1,67 @@
-"""PORS+FP tree geometry, signature size, verifier hash count, and the
-exact (non-Octopus) part of expected signer work, for the W+C_P+FP variant
-in nconsigny/EVM-SPHINCs-Parameters@00d4244 `costs.sage`.
+"""Integer subset counting and replay of the study's signing-gas chooser."""
 
-Parameter order fixed by the task: (h, d, k, a, w, l, S, m), where `m` is the
-Octopus authentication-set cutoff `mmax` carried directly in the published
-parameter tuple (confirmed below: it is not re-derived from a PMF table for
-these two witnesses -- it is itself the FTS witness-size cutoff).
-
-Formulas (all exact integer arithmetic):
-
-  t                 = k * 2^a                      -- PORS leaf count
-  subtree_height sh = floor(log2 t)
-  extra_leaves      = t - 2^sh                      -- "left-filled" excess
-  sig_bytes B       = 32 + 4*d + 16*(h + d*l + k + m)
-  h_wots (WOTS+C)   = (w-1)*l - S + 2
-  verifier_hashes   = 1 + (k + m) + d*h_wots + h      -- 1 + FTS(PORS+FP) + d*WOTS + h
-  h_pors_fixed      = 2*t + (2^sh - 1) + extra_leaves
-  h_hyper_exp(ws)   = d*( 2^(h/d)*(l + l*(w-1) + 1) + (2^(h/d) - 1) ) + ws
-                       where ws = d * expected_grinding_attempts_per_layer(w,l,S)
-
-Every one of these formulas was confirmed by exact replay against the two
-published PR-142 / hrishikeshio witnesses (sig_bytes and verifier_hashes
-match bit-for-bit for both; see certify.py). h_pors_fixed and h_hyper_exp(ws)
-are exact given (h,d,k,a,w,l,S); they do not involve mmax.
-"""
-
-import math
-from wots_digitsum import expected_grinding_attempts_per_layer
+from collections import Counter
+from functools import cache
 
 
-def pors_tree_geometry(k: int, a: int):
-    t = k * (2 ** a)
-    sh = t.bit_length() - 1  # floor(log2 t), exact for positive int
-    extra = t - (2 ** sh)
-    return t, sh, extra
+@cache
+def subset_histogram(leaves, selected):
+    """Counts indexed by authentication-node count for a left-filled tree."""
+    if selected == 0 or leaves == 1:
+        return {0: 1}
+    half = 1 << ((leaves - 1).bit_length() - 1)
+    # Start with a perfect tree of 2*quarter leaves, then expand its
+    # leftmost leaves into pairs until the prescribed leaf count is reached.
+    left = min(half, leaves - half // 2)
+    right = leaves - left
+    result = Counter()
+    for i in range(max(0, selected - right), min(selected, left) + 1):
+        j = selected - i
+        for left_nodes, left_count in subset_histogram(left, i).items():
+            for right_nodes, right_count in subset_histogram(right, j).items():
+                nodes = left_nodes + right_nodes + int(i == 0 or j == 0)
+                result[nodes] += left_count * right_count
+    return dict(result)
 
 
-def sig_bytes(h: int, d: int, k: int, a: int, w: int, l: int, S: int, m: int) -> int:
-    return 32 + 4 * d + 16 * (h + d * l + k + m)
+def ceil_div(numerator, denominator):
+    return (numerator + denominator - 1) // denominator
 
 
-def verifier_hashes(h: int, d: int, k: int, a: int, w: int, l: int, S: int, m: int) -> int:
-    h_wots = (w - 1) * l - S + 2
-    h_fts = k + m
-    return 1 + h_fts + d * h_wots + h
+def th(words):
+    return 30 + 6 * ceil_div(28 + 16 * words, 32)
 
 
-def h_pors_fixed(k: int, a: int) -> int:
-    t, sh, extra = pors_tree_geometry(k, a)
-    return 2 * t + (2 ** sh - 1) + extra
-
-
-def h_hyper_exp(h: int, d: int, w: int, l: int, S: int) -> dict:
-    assert h % d == 0, "h/d must be an integer layer height"
-    hp = h // d
-    per_layer_tree_term = 2 ** hp * (l + l * (w - 1) + 1) + (2 ** hp - 1)
-    wots_attempts_per_layer = expected_grinding_attempts_per_layer(w, l, S)
-    wots_search_total = d * wots_attempts_per_layer
+def chooser(params, digit_attempts, subset_total, count):
+    h, d, k, a, w, length, _, _ = params
+    u = h // d
+    leaves = k << a
+    hyper_hashes = d * (2**u * (length * w + 2) - 1 + digit_attempts)
+    hyper_gas = 42 * hyper_hashes + (th(length) - 42) * (d << u)
+    pors_fixed_hashes = 3 * leaves - 1
+    pors_fixed_gas = 42 * pors_fixed_hashes
+    fors_gas = 42 * (k - 1) * (3 * 2**a - 1) + th(k - 1) + 96 * 2**a
+    rhs = 111 * (hyper_gas + fors_gas)
+    start = (k - 1) * a - 22
+    rows = []
+    for step in range(20):
+        cutoff = start + step
+        favorable = count(cutoff)
+        if favorable <= 0:
+            raise ValueError(f"unsupported cutoff {cutoff}")
+        attempts = ceil_div(subset_total, favorable)
+        lhs = 100 * (hyper_gas + pors_fixed_gas + 96 * attempts)
+        accepted = lhs < rhs
+        rows.append({
+            "m": cutoff, "count": favorable, "attempts": attempts,
+            "lhs": lhs, "accepted": accepted,
+        })
+        if accepted or step == 19:
+            break
     return {
-        "per_layer_tree_term": per_layer_tree_term,
-        "wots_attempts_per_layer": wots_attempts_per_layer,
-        "wots_search_total": wots_search_total,
-        "h_hyper_exp": d * per_layer_tree_term + wots_search_total,
+        "start": start, "start_supported": rows[0]["count"] > 0,
+        "hyper_hashes": hyper_hashes, "hyper_gas": hyper_gas,
+        "pors_fixed_hashes": pors_fixed_hashes, "pors_fixed_gas": pors_fixed_gas,
+        "fors_gas": fors_gas, "rhs": rhs, "rows": rows,
+        "selected_m": cutoff, "forced_last": not accepted,
     }
