@@ -35,10 +35,9 @@ In `costs.sage` the execution term is evaluated at the *calibrated operation pro
 `W+C_P+FP`), using the unrounded float coefficients above and Python `round` on a
 float.  The *track metric* formalised here instead evaluates the truncated decimal
 coefficients `36117.58` / `194.204` exactly (over `ℚ`) at the **raw verifier hash
-count** `H` (`H ≤ 450` in the track's benchmark box).  The two coincide only when
-`ops = H` and the coefficient truncation does not move the rounding; nothing in
-this module identifies them.  This file is arithmetic on the stated metric only:
-it characterises the track's gas formula, not any security property.
+count** `H` (`H ≤ 450` in the track's benchmark box).
+The calibrated estimator uses its own input count and coefficients.
+The theorems here concern the exact headline formula.
 -/
 import Mathlib.Algebra.Order.Round
 import Mathlib.Data.Rat.Floor

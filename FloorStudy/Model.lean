@@ -1,4 +1,5 @@
 import FloorStudy.Prior
+import FloorStudy.Gas
 
 /-!
 # Shared feasible-set model for the floor certificates
@@ -154,22 +155,16 @@ theorem byte_floor_20 :
 
 /-! ## Track gas metric
 
-`G(B, X) = max(16·B + round(36117.58 + 194.204·X), 40·B)` with the exact decimal
-coefficients and round-half-to-even. In integer form, 36117.58 + 194.204·X = n/1000 with
-n = 36117580 + 194204·X, so the rounding is exact integer arithmetic. -/
+The headline formula and its exact rational interpretation are defined in `FloorStudy.Gas`.
+The Model entry points below share that implementation. -/
 
 /-- Round n/1000 to the nearest integer, ties to even. -/
-def roundHalfEvenMilli (n : ℕ) : ℕ :=
-  let q := n/1000
-  let r := n%1000
-  if r < 500 then q else if 500 < r then q+1 else if q%2 = 0 then q else q+1
+def roundHalfEvenMilli (n : ℕ) : ℕ := roundHalfEvenDiv n 1000
 
-/-- round(36117.58 + 194.204·X), nearest-even. -/
-def execGas (X : ℕ) : ℕ := roundHalfEvenMilli (36117580 + 194204*X)
+/-- The track metric at signature bytes `B` and raw verifier hash count `X`. -/
+def trackGas (B X : ℕ) : ℕ := headlineGas B X
 
-/-- The track metric G(B, X) (EIP-7623: 16 gas/byte standard, 40 gas/byte floor for
-    all-nonzero calldata). -/
-def trackGas (B X : ℕ) : ℕ := max (16*B + execGas X) (40*B)
+theorem trackGas_eq_headlineGas (B H : ℕ) : trackGas B H = headlineGas B H := rfl
 
 /-- The rounding is within half a unit of the exact rational value. -/
 theorem roundHalfEvenMilli_close (n : ℕ) :
@@ -182,12 +177,11 @@ theorem roundHalfEvenMilli_close (n : ℕ) :
   rw [key]
   have r0 : (0:ℚ) ≤ ((n%1000 : ℕ) : ℚ) := by positivity
   have r1 : ((n%1000 : ℕ) : ℚ) < 1000 := by exact_mod_cast hr
-  unfold roundHalfEvenMilli
-  simp only
+  unfold roundHalfEvenMilli roundHalfEvenDiv
   split_ifs with h1 h2 h3
-  · have : ((n%1000 : ℕ) : ℚ) < 500 := by exact_mod_cast h1
+  · have : ((n%1000 : ℕ) : ℚ) < 500 := by exact_mod_cast (show n%1000 < 500 by omega)
     rw [abs_le]; constructor <;> linarith
-  · have : (500:ℚ) < ((n%1000 : ℕ) : ℚ) := by exact_mod_cast h2
+  · have : (500:ℚ) < ((n%1000 : ℕ) : ℚ) := by exact_mod_cast (show 500 < n%1000 by omega)
     push_cast; rw [abs_le]; constructor <;> linarith
   · have : ((n%1000 : ℕ) : ℚ) = 500 := by exact_mod_cast (by omega : n%1000 = 500)
     rw [this, abs_le]; constructor <;> norm_num
