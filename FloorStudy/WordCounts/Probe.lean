@@ -39,6 +39,13 @@ theorem probe_ceiling {w l s : ℕ} (live : 0 < FloorStudy.WordCounts.count w l 
     FloorStudy.WordCounts.ceilAttempts w l s ≤ t ↔ w^l ≤ t * FloorStudy.WordCounts.count w l s :=
   FloorStudy.WordCounts.ceilAttempts_spec live t
 
+/-- Exclusion from a tail bound and a trial attempts budget. -/
+theorem probe_tail_exclusion {w l s V t : ℕ} (hl : 0 < l) (hD : l*(w-1) - s ≤ V)
+    (live : 0 < Fintype.card {x : Fin l → Fin w // ∑ i, (x i).val = s})
+    (shortfall : t * (l + V - 1).choose (l-1) < w^l) :
+    t < (w^l + FloorStudy.WordCounts.count w l s - 1) / FloorStudy.WordCounts.count w l s :=
+  FloorStudy.WordCounts.attempts_gt_of_tail hl hD live shortfall
+
 /-- Both families' prior `attempts` are this ceiling. -/
 theorem probe_attempts (w l s : ℕ) :
     _root_.B_44ba4ee757088e968f41dd9ba027c54c8b1afaeb692c10e911cced2d813f05bd.PorsRadix.attempts w l s =
@@ -72,6 +79,7 @@ theorem probe_witnesses :
 #print axioms probe_zero_above
 #print axioms probe_tail
 #print axioms probe_ceiling
+#print axioms probe_tail_exclusion
 #print axioms probe_attempts
 #print axioms probe_witnesses
 

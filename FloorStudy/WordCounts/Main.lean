@@ -182,6 +182,18 @@ theorem le_ceilAttempts_mul {w l s : ℕ} (live : 0 < count w l s) :
     w^l ≤ ceilAttempts w l s * count w l s :=
   (ceilAttempts_spec live _).mp le_rfl
 
+/-- Reject an attempts budget using the tail bound without evaluating the packed count. -/
+theorem attempts_gt_of_tail {w l s V t : ℕ} (hl : 0 < l)
+    (hD : complement w l s ≤ V) (live : 0 < Fintype.card (Layer w l s))
+    (shortfall : t * (l + V - 1).choose (l-1) < w^l) :
+    t < ceilAttempts w l s := by
+  have bound := card_le_tail w l s V hl hD
+  rw [card_eq_count] at bound live
+  apply lt_of_not_ge
+  intro ht
+  exact (not_le_of_gt shortfall)
+    (((ceilAttempts_spec live t).mp ht).trans (Nat.mul_le_mul_left t bound))
+
 /-- The PORS+FP family's grinding count is the exact ceiling. -/
 theorem pors_attempts_eq (w l s : ℕ) :
     _root_.B_44ba4ee757088e968f41dd9ba027c54c8b1afaeb692c10e911cced2d813f05bd.PorsRadix.attempts w l s =
