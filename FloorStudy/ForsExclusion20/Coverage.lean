@@ -90,13 +90,12 @@ instance (d u k a : ℕ) (i : Fin 25) : Decidable (Matches d u k a i) := by
   unfold Matches
   infer_instance
 
-def candidateCorners (d u k : ℕ) : List (Fin 264) :=
-  (List.finRange 264).filter fun i =>
-    decide (d*u ≤ (corner i).h ∧ k-1 ≤ (corner i).m)
+def candidateCorners (d u k : ℕ) : List Corner :=
+  corners.filter fun r => decide (d*u ≤ r.h ∧ k-1 ≤ r.m)
 
-def shapeCovered (d u k a : ℕ) (cs : List (Fin 264)) : Bool :=
+def shapeCovered (d u k a : ℕ) (cs : List Corner) : Bool :=
   !decide (ShapeFits d u k a) ||
-    cs.any (fun i => decide (a ≤ (corner i).a ∧ maxZeroes d u k a ≤ (corner i).z)) ||
+    cs.any (fun r => decide (a ≤ r.a ∧ maxZeroes d u k a ≤ r.z)) ||
     (List.finRange 25).any (fun i => decide (Matches d u k a i))
 
 def pairCovered (d u : ℕ) : Bool :=
@@ -118,9 +117,14 @@ theorem covered_terminal {d u k a z w l s : ℕ}
   have h := List.all_eq_true.mp (List.all_eq_true.mp hc k hkMem) a haMem
   simp only [shapeCovered, hf, decide_true, Bool.not_true, Bool.false_or,
     Bool.or_eq_true, List.any_eq_true, decide_eq_true_eq] at h
-  rcases h with ⟨i, hi, hai, hzi⟩ | ⟨i, _, hi⟩
-  · have hs := of_decide_eq_true (List.mem_filter.mp hi).2
-    exact False.elim (corner_reject i hkpos hs.1 hs.2 hai (hz.trans hzi) secure)
+  rcases h with ⟨r, hr, har, hzr⟩ | ⟨i, _, hi⟩
+  · have hmem := List.mem_filter.mp hr
+    have hs := of_decide_eq_true hmem.2
+    obtain ⟨n, hn, eq⟩ := List.getElem_of_mem hmem.1
+    let i : Fin 264 := ⟨n, corners_length ▸ hn⟩
+    change corner i = r at eq
+    subst r
+    exact False.elim (corner_reject i hkpos hs.1 hs.2 har (hz.trans hzr) secure)
   · exact ⟨i, hi⟩
 
 end FloorStudy.ForsExclusion20
