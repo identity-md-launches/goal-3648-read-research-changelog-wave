@@ -48,6 +48,12 @@ theorem probe_height (h H k a R : ℕ) (hk : 0 < k) (hh : h ≤ H)
 theorem probe_cert_comparisons : groups.all groupValid = true :=
   FloorStudy.RiskLower20.groups_valid
 
+/-- Every certificate rejection row is covered at its greatest rejected height. -/
+theorem probe_certificate_coverage :
+    riskRows.all (fun row => covered row.2.2 row.1 row.2.1) = true ∧
+    splitRows.all (fun row => covered (row.2.2 - 1) row.1 row.2.1) = true :=
+  ⟨FloorStudy.RiskLower20.riskCovered_true, FloorStudy.RiskLower20.splitCovered_true⟩
+
 theorem probe_endpoint (h k a : ℕ) (hk : 0 < k) (hm : (h,k,a) ∈ endpoints) :
     1/(2:ℚ)^128 < PorsOrder.expectation 20 h k a :=
   FloorStudy.RiskLower20.endpoint_sound (h,k,a) hm hk
@@ -72,6 +78,7 @@ theorem probe_split_rows (k a h0 h : ℕ) (hm : (k,a,h0) ∈ splitRows) (hk : 0 
 #print axioms probe_rule
 #print axioms probe_height
 #print axioms probe_cert_comparisons
+#print axioms probe_certificate_coverage
 #print axioms probe_endpoint
 #print axioms probe_covered
 #print axioms probe_risk_rows
