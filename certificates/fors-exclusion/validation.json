@@ -1,0 +1,79 @@
+{
+  "status": "passed",
+  "certificate_generation": {
+    "command": "python3 -B certificates/fors-exclusion/generate.py --output-dir test/scratch/fors-regenerated",
+    "exit_code": 0,
+    "note": "Executed before this validation runner; comparisons below check both generated files."
+  },
+  "checks": [
+    {
+      "command": "python3 -B certificates/fors-exclusion/replay.py --record certificates/fors-exclusion/replay-record.json",
+      "exit_code": 0,
+      "passed_budgets": [
+        65536,
+        1048576
+      ],
+      "excluded": [
+        true,
+        true
+      ]
+    },
+    {
+      "command": "python3 -B certificates/fors-exclusion/test_certificate.py",
+      "exit_code": 0,
+      "output": "test_complete_replays (__main__.Certificates.test_complete_replays) ... ok\ntest_exact_digit_fallback_and_strict_witness_boundary (__main__.Certificates.test_exact_digit_fallback_and_strict_witness_boundary) ... ok\ntest_nonvacuous_prior_art_fixtures (__main__.Certificates.test_nonvacuous_prior_art_fixtures) ... ok\ntest_reject_tampering_and_missing_coverage (__main__.Certificates.test_reject_tampering_and_missing_coverage) ... ok\ntest_all_certificate_intervals_at_higher_precision (__main__.DirectedRisk.test_all_certificate_intervals_at_higher_precision) ... ok\ntest_intervals_against_full_fraction_binomial_sum (__main__.DirectedRisk.test_intervals_against_full_fraction_binomial_sum) ... ok\ntest_k1_excludes_zero_collision_term (__main__.DirectedRisk.test_k1_excludes_zero_collision_term) ... ok\ntest_powers_against_exact_rationals (__main__.DirectedRisk.test_powers_against_exact_rationals) ... ok\ntest_risk_monotonicity_on_exact_small_cases (__main__.DirectedRisk.test_risk_monotonicity_on_exact_small_cases) ... ok\ntest_security_equality_and_neighbor (__main__.DirectedRisk.test_security_equality_and_neighbor) ... ok\ntest_caps_and_ceil_boundary (__main__.IntegerBoundaries.test_caps_and_ceil_boundary) ... ok\ntest_digit_count_by_brute_words_and_independent_dp (__main__.IntegerBoundaries.test_digit_count_by_brute_words_and_independent_dp) ... ok\ntest_full_capacity_and_excluded_short_lengths (__main__.IntegerBoundaries.test_full_capacity_and_excluded_short_lengths) ... ok\ntest_round_even_and_regression_ties (__main__.IntegerBoundaries.test_round_even_and_regression_ties) ... ok\ntest_strict_gas_edges_and_inversion (__main__.IntegerBoundaries.test_strict_gas_edges_and_inversion) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 5.372s\n\nOK\n"
+    },
+    {
+      "command": "python3 -B certificates/fors-exclusion/check_sources.py --source-dir test/scratch/fors-inputs --record certificates/fors-exclusion/source-check-record.json",
+      "exit_code": 0,
+      "checks_passed": [
+        "all five pinned-source SHA256 checks",
+        "six source-extracted byte/raw-H/signing/track-gas profiles",
+        "six calibrated-operation checks (ops=raw H+1)",
+        "36 exact source-extracted effective-risk checks"
+      ]
+    },
+    {
+      "command": "python3 -B -O certificates/fors-exclusion/replay.py",
+      "exit_code": 0,
+      "passed_budgets": [
+        65536,
+        1048576
+      ],
+      "excluded": [
+        true,
+        true
+      ]
+    },
+    {
+      "command": "cmp certificates/fors-exclusion/data/q16.json test/scratch/fors-regenerated/q16.json",
+      "exit_code": 0,
+      "result": "identical bytes"
+    },
+    {
+      "command": "cmp certificates/fors-exclusion/data/q20.json test/scratch/fors-regenerated/q20.json",
+      "exit_code": 0,
+      "result": "identical bytes"
+    }
+  ],
+  "files_sha256": {
+    "check_sources.py": "0a10f74ab1619ef89f39ccfb9191400ea4acbbe265dbd727c13e57be92c2f882",
+    "data/q16.json": "cbb26ece5e71fadf6415ff103a5816b9ef9d35e57f61d377cb46b2e70e7ae680",
+    "data/q20.json": "b42dd531665f826e680f52327ee19b912a8100a309e85da1b78ba8c7a1b25b87",
+    "generate.py": "29ffa16b4f319ffcfbfd588175d55e71df5abdaf916cc1382c41566b6f39574b",
+    "model.py": "d063e2821394f2c6619479e5ed59fe0c4dec5a689f9cdcc92403591eb967c402",
+    "replay-record.json": "fab8cd4ed4a1966b98999a7b816d8ca626fd7de3b0686d6c565536c2c48323db",
+    "replay.py": "200f3cea3ca236297ef0880cbfcf50760e82ecfb4107a9d3afd274e0444206f4",
+    "source-check-record.json": "91323c3885f0641e1d3d52a014aee7116e23fde55b00c909e66b2ed82389767f",
+    "sources.json": "5cf470b145250f8ddda96eb214d82836caa1c4075fdb405ef4a52f28b4e146e1",
+    "test_certificate.py": "23faf7374f89d7407c801409dff8cde5faf565782ed481f34359b3464714ed96"
+  },
+  "not_run": [
+    "Lean",
+    "six proof kernels",
+    "literal Sage",
+    "EVM execution",
+    "external claim or submission"
+  ],
+  "authority": "Local replay and test evidence only; no independent certification."
+}

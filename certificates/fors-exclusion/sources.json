@@ -1,0 +1,27 @@
+{
+  "costs.sage": {
+    "url": "https://raw.githubusercontent.com/nconsigny/EVM-SPHINCs-Parameters/00d4244949b27dd5e419d988037f55918b8aa7a6/costs.sage",
+    "sha256": "07c94043028d46c9f08f014fed51f01b9cc6c44c7ce547d75e5b64b5dab40f27",
+    "definitions": "37-67 constants; 98-168 calldata; 304-347 WOTS; 430-469 bytes; 509-606 signing; 641-700 raw hashes; 702-734 calibrated operations"
+  },
+  "security.sage": {
+    "url": "https://raw.githubusercontent.com/nconsigny/EVM-SPHINCs-Parameters/00d4244949b27dd5e419d988037f55918b8aa7a6/security.sage",
+    "sha256": "1f547a3060c63a0fdcbde4aa4a136a20f8d911c563ab0d852cec202850e38852",
+    "definitions": "83-95 binomial mass and generic FORS leaf risk; 102-152 expectation and max-with-preimage predicate"
+  },
+  "sphincs-security.md": {
+    "url": "https://raw.githubusercontent.com/nconsigny/SPHINCs-/213a5539ddffb3d1678d15ac9fed3e0299237931/docs/SECURITY-ANALYSIS.md",
+    "sha256": "3c8bdb293cb9aa9aa33adace5142b792050739b1ec1733a52d22aaf0573a83a5",
+    "definitions": "103-135 effective k-1 trees and forced-zero factor"
+  },
+  "prior/fors/audit_fors.py": {
+    "url": "https://raw.githubusercontent.com/hrishikeshio/post-quantum-signatures/7022c7f96f20e2d224ebe1f016d4411ca336cdb1/certificates/all-radix-gas/fors/audit_fors.py",
+    "sha256": "ad91ab5b7a309ea45da4ceaa2860fb5649e5c326aef566faa6829b7c23f1a098",
+    "definitions": "prior integer capacity bounds, coefficient formula and directed risk arithmetic; attribution, not imported code"
+  },
+  "prior/fors/gas.py": {
+    "url": "https://raw.githubusercontent.com/hrishikeshio/post-quantum-signatures/7022c7f96f20e2d224ebe1f016d4411ca336cdb1/certificates/all-radix-gas/fors/gas.py",
+    "sha256": "893111ced3f5db7b8a6a515ab9d9d85068e563cba701d254f4dd1f9f52859d0c",
+    "definitions": "prior gas search and gas conventions; attribution, not imported code"
+  }
+}

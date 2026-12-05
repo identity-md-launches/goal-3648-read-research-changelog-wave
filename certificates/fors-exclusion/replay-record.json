@@ -1,0 +1,81 @@
+{
+  "replays": [
+    {
+      "q_s": 65536,
+      "strict_gas": 127520,
+      "excluded": true,
+      "checks_passed": [
+        "strict integer objective and finite bounds",
+        "full-capacity length/radix endpoints",
+        "analytic k=1 risk bound",
+        "220 directed risk-corner inequalities",
+        "coverage of every finite cost shape",
+        "1 terminal least-secure-z intervals",
+        "27 length/radix tail inequalities",
+        "exact terminal, counterexample, and count agreement"
+      ],
+      "counts": {
+        "byte_shapes": 23571,
+        "composition_reject": 12007,
+        "counterexamples": 0,
+        "exact_deficits": 0,
+        "exact_radices": 0,
+        "fixed_signing_reject": 1071,
+        "risk_corners": 220,
+        "risk_dominance_reject": 10492,
+        "risk_input_shapes": 10493,
+        "tail_signing": 27,
+        "terminal_lengths": 27,
+        "terminal_shapes": 1
+      },
+      "exact_digit_cases_checked": 0,
+      "not_checked": [
+        "Lean proofs",
+        "six proof kernels",
+        "cryptographic security reduction",
+        "literal Sage execution or measured EVM gas"
+      ],
+      "certificate_sha256": "cbb26ece5e71fadf6415ff103a5816b9ef9d35e57f61d377cb46b2e70e7ae680",
+      "certificate": "q16.json"
+    },
+    {
+      "q_s": 1048576,
+      "strict_gas": 147693,
+      "excluded": true,
+      "checks_passed": [
+        "strict integer objective and finite bounds",
+        "full-capacity length/radix endpoints",
+        "analytic k=1 risk bound",
+        "264 directed risk-corner inequalities",
+        "coverage of every finite cost shape",
+        "25 terminal least-secure-z intervals",
+        "600 length/radix tail inequalities",
+        "exact terminal, counterexample, and count agreement"
+      ],
+      "counts": {
+        "byte_shapes": 32236,
+        "composition_reject": 15249,
+        "counterexamples": 0,
+        "exact_deficits": 0,
+        "exact_radices": 0,
+        "fixed_signing_reject": 1567,
+        "risk_corners": 264,
+        "risk_dominance_reject": 15395,
+        "risk_input_shapes": 15420,
+        "tail_composition": 304,
+        "tail_signing": 296,
+        "terminal_lengths": 600,
+        "terminal_shapes": 25
+      },
+      "exact_digit_cases_checked": 0,
+      "not_checked": [
+        "Lean proofs",
+        "six proof kernels",
+        "cryptographic security reduction",
+        "literal Sage execution or measured EVM gas"
+      ],
+      "certificate_sha256": "b42dd531665f826e680f52327ee19b912a8100a309e85da1b78ba8c7a1b25b87",
+      "certificate": "q20.json"
+    }
+  ]
+}

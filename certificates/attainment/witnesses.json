@@ -1,0 +1,172 @@
+{
+  "q_s=2^16": {
+    "label": "q_s=2^16",
+    "params": {
+      "h": 14,
+      "d": 1,
+      "k": 9,
+      "a": 17,
+      "w": 5,
+      "l": 56,
+      "S": 160,
+      "m": 118
+    },
+    "q_s": 65536,
+    "sig_bytes": 3188,
+    "verifier_hashes": 208,
+    "eip7623_total_gas": 127520,
+    "gas_branches": {
+      "compute_branch": 127520,
+      "calldata_branch": 127520
+    },
+    "replay_checks": {
+      "sig_bytes_matches_published": true,
+      "verifier_hashes_matches_published": true,
+      "eip7623_total_gas_matches_published": true
+    },
+    "pors_tree_geometry": {
+      "t": 1179648,
+      "subtree_height": 20,
+      "extra_leaves": 131072
+    },
+    "wots_digitsum": {
+      "nu": 1295964608183054071268961816955863,
+      "nu_bitlength": 110,
+      "w_pow_l_bitlength": 131,
+      "expected_grinding_attempts_per_layer": 1070847
+    },
+    "signer_work": {
+      "h_pors_fixed": 3538943,
+      "h_hyper_exp_breakdown": {
+        "per_layer_tree_term": 4620287,
+        "wots_attempts_per_layer": 1070847,
+        "wots_search_total": 1070847,
+        "h_hyper_exp": 5691134
+      },
+      "non_octopus_signing_hashes": 9230077,
+      "published_signing_hashes": 9980271,
+      "implied_octopus_grind_term": 375097.0,
+      "note": "implied_octopus_grind_term is solved exactly from the validated decomposition and the published total; it is NOT independently re-derived from the octopus_pmf.py PMF recursion (open obligation)."
+    },
+    "clipped_binomial_risk": {
+      "first_accepted_cutoff_r_max": 53,
+      "at_cutoff": {
+        "r_max": 53,
+        "clipped_sum": 1.7277147421294708e-39,
+        "tail_bound": 4.7500764172778134e-40,
+        "risk_upper_bound": 2.202722383857252e-39
+      },
+      "threshold": 2.938735877055719e-39,
+      "accepted": true,
+      "note": "risk_upper_bound is a DIRECTED (>=) bound on the true clipped-r forgery predicate sum; it does not depend on m."
+    },
+    "detection_test": {
+      "S_plus_1": {
+        "verifier_hashes_changed": true,
+        "H_before": 208,
+        "H_after": 207,
+        "nu_changed": true,
+        "nu_before": 1295964608183054071268961816955863,
+        "nu_after": 812017338478153854788955884484528
+      },
+      "m_minus_1": {
+        "verifier_hashes_changed": true,
+        "H_before": 208,
+        "H_after": 207,
+        "sig_bytes_changed": true,
+        "B_before": 3188,
+        "B_after": 3172
+      },
+      "cutoff_minus_1_rejected": {
+        "r_max_tested": 52,
+        "risk_upper_bound": 8.080849462576742e-39,
+        "still_accepted": false
+      }
+    }
+  },
+  "q_s=2^20": {
+    "label": "q_s=2^20",
+    "params": {
+      "h": 26,
+      "d": 2,
+      "k": 9,
+      "a": 14,
+      "w": 6,
+      "l": 50,
+      "S": 180,
+      "m": 92
+    },
+    "q_s": 1048576,
+    "sig_bytes": 3672,
+    "verifier_hashes": 272,
+    "eip7623_total_gas": 147693,
+    "gas_branches": {
+      "compute_branch": 147693,
+      "calldata_branch": 146880
+    },
+    "replay_checks": {
+      "sig_bytes_matches_published": true,
+      "verifier_hashes_matches_published": true,
+      "eip7623_total_gas_matches_published": true
+    },
+    "pors_tree_geometry": {
+      "t": 147456,
+      "subtree_height": 17,
+      "extra_leaves": 16384
+    },
+    "wots_digitsum": {
+      "nu": 583311340952280327232898573684065,
+      "nu_bitlength": 109,
+      "w_pow_l_bitlength": 130,
+      "expected_grinding_attempts_per_layer": 1385678
+    },
+    "signer_work": {
+      "h_pors_fixed": 442367,
+      "h_hyper_exp_breakdown": {
+        "per_layer_tree_term": 2473983,
+        "wots_attempts_per_layer": 1385678,
+        "wots_search_total": 2771356,
+        "h_hyper_exp": 7719322
+      },
+      "non_octopus_signing_hashes": 8161689,
+      "published_signing_hashes": 8717353,
+      "implied_octopus_grind_term": 277832.0,
+      "note": "implied_octopus_grind_term is solved exactly from the validated decomposition and the published total; it is NOT independently re-derived from the octopus_pmf.py PMF recursion (open obligation)."
+    },
+    "clipped_binomial_risk": {
+      "first_accepted_cutoff_r_max": 15,
+      "at_cutoff": {
+        "r_max": 15,
+        "clipped_sum": 9.94375487264123e-41,
+        "tail_bound": 5.985859969512756e-42,
+        "risk_upper_bound": 1.0542340869592507e-40
+      },
+      "threshold": 2.938735877055719e-39,
+      "accepted": true,
+      "note": "risk_upper_bound is a DIRECTED (>=) bound on the true clipped-r forgery predicate sum; it does not depend on m."
+    },
+    "detection_test": {
+      "S_plus_1": {
+        "verifier_hashes_changed": true,
+        "H_before": 272,
+        "H_after": 270,
+        "nu_changed": true,
+        "nu_before": 583311340952280327232898573684065,
+        "nu_after": 385441265120671681841694499401950
+      },
+      "m_minus_1": {
+        "verifier_hashes_changed": true,
+        "H_before": 272,
+        "H_after": 271,
+        "sig_bytes_changed": true,
+        "B_before": 3672,
+        "B_after": 3656
+      },
+      "cutoff_minus_1_rejected": {
+        "r_max_tested": 14,
+        "risk_upper_bound": 6.036380580819163e-39,
+        "still_accepted": false
+      }
+    }
+  }
+}

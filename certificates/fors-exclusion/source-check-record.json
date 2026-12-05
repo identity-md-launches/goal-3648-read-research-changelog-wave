@@ -1,0 +1,155 @@
+{
+  "checks_passed": [
+    "all five pinned-source SHA256 checks",
+    "six source-extracted byte/raw-H/signing/track-gas profiles",
+    "six calibrated-operation checks (ops=raw H+1)",
+    "36 exact source-extracted effective-risk checks"
+  ],
+  "adapters": [
+    "Python rational division instead of Sage arithmetic",
+    "explicit l replaces source floor-log length helper",
+    "z>=a costs source signer plus 2*(2^z-2^a)",
+    "generic FORS leaf exponent replaced by k-1; sum starts at r=1",
+    "source calibration decimals read as exact rationals",
+    "task gas uses raw H and its short exact decimals"
+  ],
+  "not_checked": [
+    "literal Sage execution",
+    "full security reduction",
+    "EVM execution"
+  ],
+  "profiles": [
+    {
+      "parameters": [
+        14,
+        1,
+        9,
+        17,
+        17,
+        6,
+        50,
+        180
+      ],
+      "task_tuple": [
+        3364,
+        232,
+        134997,
+        9741510,
+        65536
+      ],
+      "effective_risk_status": "secure under the stated predicate",
+      "source_calibrated_ops": 233,
+      "source_calibrated_total_gas": 135191
+    },
+    {
+      "parameters": [
+        13,
+        1,
+        9,
+        17,
+        20,
+        6,
+        50,
+        181
+      ],
+      "task_tuple": [
+        3348,
+        230,
+        134352,
+        9813885,
+        65536
+      ],
+      "effective_risk_status": "secure under the stated predicate",
+      "source_calibrated_ops": 231,
+      "source_calibrated_total_gas": 134547
+    },
+    {
+      "parameters": [
+        24,
+        2,
+        7,
+        18,
+        18,
+        7,
+        46,
+        198
+      ],
+      "task_tuple": [
+        3720,
+        300,
+        153899,
+        9582537,
+        1048576
+      ],
+      "effective_risk_status": "secure under the stated predicate",
+      "source_calibrated_ops": 301,
+      "source_calibrated_total_gas": 154093
+    },
+    {
+      "parameters": [
+        26,
+        2,
+        8,
+        15,
+        19,
+        7,
+        46,
+        199
+      ],
+      "task_tuple": [
+        3720,
+        298,
+        153510,
+        9455908,
+        1048576
+      ],
+      "effective_risk_status": "secure under the stated predicate",
+      "source_calibrated_ops": 299,
+      "source_calibrated_total_gas": 153705
+    },
+    {
+      "parameters": [
+        3,
+        1,
+        1,
+        1,
+        1,
+        2,
+        128,
+        64
+      ],
+      "task_tuple": [
+        2132,
+        71,
+        85280,
+        2083,
+        65536
+      ],
+      "effective_risk_status": "insecure under the stated predicate",
+      "source_calibrated_ops": 72,
+      "source_calibrated_total_gas": 85280
+    },
+    {
+      "parameters": [
+        6,
+        3,
+        2,
+        1,
+        22,
+        3,
+        81,
+        162
+      ],
+      "task_tuple": [
+        4060,
+        16,
+        162400,
+        1330279464729113309844748891857458069960,
+        65536
+      ],
+      "effective_risk_status": "insecure under the stated predicate",
+      "source_calibrated_ops": 17,
+      "source_calibrated_total_gas": 162400
+    }
+  ]
+}
