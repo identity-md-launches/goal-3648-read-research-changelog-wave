@@ -1,0 +1,24 @@
+{
+  "audit": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "baseline_hash": "0d5ea1eb035b3e8e5bf2fa68ecc4aee949384a15dd1be10704dd0b808c7d2e5a",
+    "definition_closure_hash": "cbb6577567fc314d5336080bfdeb5a54f111095e31f646e26680f80db473862b",
+    "proposition_hash": "458f5cb0e51cd033bf56d31ec1b029833c8fbf667293535a17139de984bf6ded",
+    "rendered_utf8_bytes": 87583,
+    "statement_hash": "64c140c44f485347db8da1c8c2b3fe460fa948872753627005dc2d27ed96f48e",
+    "trusted_declarations_compared": 9629
+  },
+  "export_sha256": "832bc5bca2484b8c2c01d1546aaf3a4328eada022f032702e04ce616d63bb483",
+  "kernels_passed": [
+    "leanchecker",
+    "leanchecker-paranoid",
+    "lean4lean",
+    "nanoda_bin",
+    "con-leche"
+  ],
+  "outstanding_kernel": "con-ron"
+}
