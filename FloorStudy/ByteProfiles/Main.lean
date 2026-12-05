@@ -128,12 +128,14 @@ private theorem signing16 : porsSigning 2 12 9 13 24 28 480 83 = 9698479 :=
 private theorem signing20 : porsSigning 2 12 8 16 22 29 450 95 = 9903881 :=
   (signer_eq _ _ _ _ _ _ _ _ _ word20 subsets20).trans (by decide +kernel)
 
-private theorem admissible16 : PorsAdmissible 16 2 12 9 13 24 28 480 83 :=
+/-- The concrete PORS+FP byte-floor parameters pass the study predicate at q_s = 2^16. -/
+theorem byte_witness_16 : PorsAdmissible 16 2 12 9 13 24 28 480 83 :=
   ⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide,
     lt_of_lt_of_eq (by decide) word16.symm, pick16,
     signing16.le.trans (by decide), by decide, risk16⟩
 
-private theorem admissible20 : PorsAdmissible 20 2 12 8 16 22 29 450 95 :=
+/-- The concrete PORS+FP byte-floor parameters pass the study predicate at q_s = 2^20. -/
+theorem byte_witness_20 : PorsAdmissible 20 2 12 8 16 22 29 450 95 :=
   ⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide,
     lt_of_lt_of_eq (by decide) word20.symm, pick20,
     signing20.le.trans (by decide), by decide, risk20⟩
@@ -143,7 +145,10 @@ private theorem admissible20 : PorsAdmissible 20 2 12 8 16 22 29 450 95 :=
 theorem byte_profile_16 :
     Feasible 16 2792 449 9698479 ∧ trackGas 2792 449 = 167987 ∧
       IsLeast {B : ℕ | ∃ H T, Feasible 16 B H T} 2792 :=
-  ⟨Or.inl ⟨2, 12, 9, 13, 24, 28, 480, 83, admissible16, rfl, rfl, signing16.symm⟩,
+  ⟨by
+      have h := pors_feasible byte_witness_16
+      rw [signing16] at h
+      exact h,
     trackGas_floor_raw.1, byte_minima_16⟩
 
 /-- At the byte minimum for q_s = 2^20, the specified PORS+FP tuple realizes
@@ -151,7 +156,10 @@ theorem byte_profile_16 :
 theorem byte_profile_20 :
     Feasible 20 3000 450 9903881 ∧ trackGas 3000 450 = 171509 ∧
       IsLeast {B : ℕ | ∃ H T, Feasible 20 B H T} 3000 :=
-  ⟨Or.inl ⟨2, 12, 8, 16, 22, 29, 450, 95, admissible20, rfl, rfl, signing20.symm⟩,
+  ⟨by
+      have h := pors_feasible byte_witness_20
+      rw [signing20] at h
+      exact h,
     trackGas_floor_raw.2, byte_minima_20⟩
 
 end FloorStudy.ByteProfiles
