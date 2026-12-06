@@ -1,0 +1,70 @@
+{
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "hosted_size": {
+    "limit_bytes": 32768,
+    "note": "semantic rendering is checked by full replay when Lean is available",
+    "target_bytes": 20000
+  },
+  "module": "FloorStudy.Joint.Main",
+  "prior_sha256": "029f285a94d25602a04e10039d40add292cfb5b36197faa4cf70bcd06a27a9b1",
+  "probe": "FloorStudy.Joint.Probe",
+  "profiles": {
+    "16": {
+      "byte_floor": 2792,
+      "gas_floor": 127520,
+      "tuples": [
+        [
+          2792,
+          449,
+          167987,
+          9698479,
+          65536
+        ],
+        [
+          3188,
+          208,
+          127520,
+          9980271,
+          65536
+        ]
+      ]
+    },
+    "20": {
+      "byte_floor": 3000,
+      "gas_floor": 147693,
+      "tuples": [
+        [
+          3000,
+          450,
+          171509,
+          9903881,
+          1048576
+        ],
+        [
+          3672,
+          272,
+          147693,
+          8717353,
+          1048576
+        ]
+      ]
+    }
+  },
+  "sources": {
+    "FloorStudy/ByteProfiles/Main.lean": "bf053dfe0d29f07a1c093407bb88d1cd06b29716710097e1073b40046a2683d0",
+    "FloorStudy/ForsExclusion16/Main.lean": "fdd099adf7e6b7703fd20d0d68f8715083e7882267c8b4363a0606aefba26dce",
+    "FloorStudy/ForsExclusion20/Main.lean": "9e33021dfcb187dae910a9078c463990085de9fbd7c1ec6ab6049afd5858df03",
+    "FloorStudy/GasWitness16/Main.lean": "d9ce1326e0dfce7519a6cc2f5bd4072a7909ba30dc573a453374f1f98990416f",
+    "FloorStudy/GasWitness20/Main.lean": "27922695d666244445c2640208d2fe93d860748a7e655f3bff219857ef634d2b",
+    "FloorStudy/Joint/Main.lean": "c58dd49bbbcbc614412d1ad647ed024d2af9562fbe40f689b1e2d411ffafc8e1",
+    "FloorStudy/Joint/Probe.lean": "d93a6f88b3afca24bfc8d3c7d07259018475e25103c806e2579c5b010a69444f",
+    "FloorStudy/PorsExclusion16/Main.lean": "70edd12f64336a4454583e3f35f2cb6e84e93e31e45fc46dc9ad3e8893c1ddd7",
+    "FloorStudy/PorsExclusion20/Main.lean": "36924d715c92a0a9fe25a0adfa40c1e3113dbde8601a3815699c496dcf2afcd6"
+  },
+  "theorem": "FloorStudy.Joint.result",
+  "trust": 0
+}
